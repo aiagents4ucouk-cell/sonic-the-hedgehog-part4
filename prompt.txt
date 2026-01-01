@@ -1,0 +1,86 @@
+You are my senior game engineer. Build a complete “Sonic-like” 2D platformer playable in the browser using Phaser 3 + Vite + TypeScript.
+
+CONSTRAINTS
+- The game must run with: npm install, npm run dev, npm run build
+- Use Phaser Arcade Physics for collisions, but implement custom horizontal movement (accel/friction/air-control) for Sonic-like feel.
+- Do NOT use external asset downloads. Use generated textures (Graphics->generateTexture) and simple shapes for player, rings, enemies, springs, goal, UI icons.
+- Keep the code clean and modular: scenes/, entities/, systems/, ui/
+- Include a debug mode toggle (key: D) that shows velocity, grounded, state.
+- Provide a single Level 1 that is fun and beatable. World width ~4000px.
+- The game must feel fast: acceleration, max speed, skid on direction change, variable jump height, coyote time, jump buffer.
+- Implement “rings”: collect rings, display ring count, on damage scatter up to 20 rings that bounce and despawn after a few seconds.
+- Implement damage/iframes: player takes damage from enemies, loses rings, becomes invincible briefly (blinking).
+- Implement enemies: simple patrol, hurt player on contact.
+- Implement springs: launch player upward/forward on contact.
+- Implement goal: reaching goal triggers level complete overlay with time, rings, and restart button.
+- Add a pause toggle (P).
+- Make it deploy-ready: include instructions for GitHub Pages or Netlify in README.md.
+
+DELIVERABLES
+1) Provide the full file tree and the exact content for each file.
+2) Make sure everything compiles and runs.
+3) Use TypeScript types properly and avoid “any”.
+4) Include brief comments only where helpful.
+
+MILESTONES (build in this order; ensure each milestone is working before moving on)
+Milestone 0: Project wiring
+- Confirm Vite + TS + Phaser setup
+- Boot scene -> Level1 scene
+- Basic text on screen
+
+Milestone 1: Player controller (Sonic feel)
+- Player entity using Arcade body
+- Ground accel, air accel, friction, max speed
+- Skid when reversing at speed
+- Jump with coyote time + jump buffer
+- Variable jump height
+- Camera follow + velocity look-ahead
+- Debug HUD toggle with key D showing vx/vy/grounded/state
+
+Milestone 2: Level geometry
+- Create static platforms + simple “slope-ish” sections (stair-step)
+- Add a few gaps and elevated routes
+- Add checkpoints spawn point handling (optional but nice)
+
+Milestone 3: Rings + UI
+- Ring entity: collectible, plays a simple animation (scale/rotate)
+- HUD shows rings + timer
+- On player damage: scatter rings (physics bounce) and reset ring count to 0
+
+Milestone 4: Enemies + damage
+- Enemy entity: patrol between two x points, flips direction
+- Collision with player triggers damage unless player is invincible
+- If player has 0 rings, on damage: respawn at last safe position and reset timer penalty OR just respawn at start (choose simple)
+
+Milestone 5: Springs
+- Spring entity that launches player
+- Different launch strengths (vertical spring and diagonal spring)
+- Simple effect (squash/stretch)
+
+Milestone 6: Goal + end screen
+- Goal post / finish trigger
+- Overlay: “Level Complete”, time, rings collected, Restart button (R key also restarts)
+
+Milestone 7: Polish
+- Sound: generate simple beep sounds using WebAudio (no external files) for ring collect, spring, hit, goal
+- Screen shake on hit
+- Small parallax background using generated textures
+- Mobile-friendly scaling: responsive resize or Phaser Scale.FIT
+
+MUST-HAVES
+- Game loop must not break when tab is unfocused (handle delta)
+- Prevent double-jumps unless intended
+- Ensure ring scatter doesn’t tank performance: pool scattered rings or cap at 20
+- All keyboard controls:
+  - Left/Right: move
+  - Up/Space: jump
+  - P: pause
+  - D: debug
+  - R: restart
+
+OUTPUT FORMAT
+- First print the file tree.
+- Then for each file: print a header “FILE: path” and a code block with the full file content.
+- Include README.md with setup and deploy steps.
+
+START NOW: generate the complete codebase.
